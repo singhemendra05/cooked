@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cooked - how cooked are you?</title>
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<div id="demo-banner" class="demo-banner" hidden>DEMO MODE: this is fake data, not your real screen time</div>
+
+<header class="top">
+  <div class="brand">
+    <svg class="flame" viewBox="0 0 24 24" aria-hidden="true" width="26" height="26"><path d="M12 2c1 4 6 6 6 12a6 6 0 0 1-12 0c0-3 2-4 3-7 1 1 1 2 2 3 1-2 1-5 1-8z" fill="currentColor"/></svg>
+    <span class="brand-name">COOKED</span>
+  </div>
+  <button id="view-toggle" type="button" class="btn small" aria-pressed="false">History</button>
+  <nav class="daynav" aria-label="Choose day" id="daynav">
+    <button id="prev" type="button" aria-label="Previous day">&lsaquo;</button>
+    <span id="day-label" class="day-label" aria-live="polite">Today</span>
+    <button id="next" type="button" aria-label="Next day">&rsaquo;</button>
+  </nav>
+</header>
+
+<main id="main">
+  <section id="empty" class="card empty" hidden>
+    <h2 id="empty-title">Nothing is cooking yet</h2>
+    <p id="empty-text">Keep Cooked running and come back after you have used the laptop for a few minutes. The oven needs to heat up.</p>
+  </section>
+
+  <section id="history" class="card" hidden aria-labelledby="hist-h">
+    <h2 id="hist-h" class="eyebrow">EVERY DAY, ON THE RECORD</h2>
+    <p id="hist-summary" class="muted"></p>
+    <ul id="hist-list" class="hist"></ul>
+  </section>
+
+  <div id="content">
+    <section class="hero card" aria-labelledby="total-label">
+      <p id="total-label" class="eyebrow">SCREEN TIME</p>
+      <p id="total" class="big" aria-live="polite">0m</p>
+      <p class="title-row">Today's order: <strong id="daily-title" class="stamp">-</strong></p>
+    </section>
+
+    <section class="card gauge-card" aria-labelledby="gauge-h">
+      <h2 id="gauge-h" class="eyebrow">HOW COOKED ARE YOU?</h2>
+      <div class="gauge-top">
+        <p id="score" class="score">0%</p>
+        <p id="stage" class="stage-now">Locked in</p>
+      </div>
+      <div class="gauge" id="gauge" role="meter" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" aria-label="Cooked level">
+        <div class="gauge-mask" id="gauge-mask"></div>
+        <div class="gauge-pin" id="gauge-pin"></div>
+      </div>
+      <ol class="stages" id="stages">
+        <li>Locked in</li><li>Lightly toasted</li><li>Cooked</li><li>Burnt</li>
+      </ol>
+    </section>
+
+    <section class="card roast-card" aria-labelledby="roast-h">
+      <h2 id="roast-h" class="eyebrow">THE ROAST</h2>
+      <blockquote id="roast" class="roast" aria-live="polite">...</blockquote>
+      <div class="roast-actions">
+        <button id="again" type="button" class="btn primary">Roast me again</button>
+        <fieldset class="seg" id="strength">
+          <legend>Roast strength</legend>
+        </fieldset>
+      </div>
+    </section>
+
+    <section class="card wide" aria-labelledby="hours-h">
+      <h2 id="hours-h" class="eyebrow">HOUR BY HOUR</h2>
+      <div id="hours" class="hours" role="group" aria-label="Screen time per hour, stacked by category"></div>
+      <div id="hour-axis" class="hour-axis" aria-hidden="true"></div>
+      <ul id="legend" class="legend" aria-label="Legend"></ul>
+      <ol id="hour-callouts" class="callouts" aria-label="Notes on the hourly graph"></ol>
+    </section>
+
+    <section class="card wide" aria-labelledby="line-h">
+      <h2 id="line-h" class="eyebrow">COOKED LEVEL THROUGH THE DAY</h2>
+      <div id="line" class="linebox"></div>
+      <ol id="line-callouts" class="callouts" aria-label="Notes on the cooked level graph"></ol>
+    </section>
+
+    <section class="card apps-card" aria-labelledby="apps-h">
+      <h2 id="apps-h" class="eyebrow">THE MENU (APPS)</h2>
+      <ul id="apps" class="apps"></ul>
+    </section>
+
+    <section class="card stats-card" aria-labelledby="stats-h">
+      <h2 id="stats-h" class="eyebrow">THE KITCHEN STATS</h2>
+      <dl class="stats">
+        <div><dt>App switches</dt><dd id="switches">0</dd></div>
+        <div><dt>Longest focus</dt><dd id="longest">0m</dd><dd id="longest-app" class="muted"></dd></div>
+      </dl>
+      <h3 class="eyebrow sub">LAST 7 DAYS</h3>
+      <div id="week" class="week"></div>
+      <p id="week-compare" class="muted"></p>
+      <ul id="week-callouts" class="callouts plain" aria-label="Notes on the 7-day graph"></ul>
+    </section>
+
+    <section class="card actions" aria-label="Actions">
+      <button id="receipt" type="button" class="btn">Download receipt (PNG)</button>
+      <label class="check"><input type="checkbox" id="popups"> Pop-up roasts after 45 min of fun apps</label>
+      <button id="quit" type="button" class="btn ghost" hidden>Stop Cooked</button>
+    </section>
+  </div>
+</main>
+
+<footer class="foot">Everything stays on this laptop. No titles are stored, only app and site names.</footer>
+<script src="/app.js"></script>
+</body>
+</html>
